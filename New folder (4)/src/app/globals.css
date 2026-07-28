@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 255 255 255;
+    --bg-soft: 246 248 251;
+    --fg: 10 17 30;
+    --fg-soft: 66 86 114;
+    --line: 234 239 245;
+    --accent: 28 108 255;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: rgba(28, 108, 255, 0.2);
+    color: rgb(var(--fg));
+  }
+
+  /* Only hide the native cursor on non-touch devices where our custom cursor mounts */
+  @media (hover: hover) and (pointer: fine) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Mobile-first: solid background — no blur (backdrop-filter is GPU-expensive
+     and causes visible lag on mid-range Android phones and older iPhones).
+     Blur is added only for pointer-capable (desktop) devices via media query. */
+  .glass {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 16px rgba(10, 17, 30, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  /* Apply glass blur only on hover-capable devices (desktops, laptops) */
+  @media (hover: hover) and (pointer: fine) {
+    .glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+    }
+  }
+
+  .hairline {
+    border-color: rgb(var(--line));
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(28, 108, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28, 108, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(120deg, rgb(var(--fg)) 0%, #1c6cff 55%, rgb(var(--fg)) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.07  0 0 0 0 0.11  0 0 0 0.045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* Below-fold sections — skip render + layout work until they scroll into
+     view. `contain-intrinsic-size` reserves space so scroll-height is stable
+     and anchor scrolling doesn't jump. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+
+  /* Static particle field animation — GPU-composited transform + opacity,
+     no framer-motion runtime cost. */
+  .particle-float {
+    animation-name: particle-float;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    will-change: transform, opacity;
+    opacity: 0.15;
+  }
+}
+
+@keyframes particle-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0.15; }
+  100% { transform: translate3d(0, -12px, 0); opacity: 0.9; }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-card-in {
+  animation: card-in 0.45s ease-out both;
+  /* Reset on reduced-motion (the global rule above covers * but being explicit here) */
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Neue Montreal / Satoshi are optional custom fonts. We fall back to Inter + SF Pro
+   so the site works with zero third-party font requests. If you have licensed
+   .woff2 files, drop them in /public/fonts and add @font-face here. */

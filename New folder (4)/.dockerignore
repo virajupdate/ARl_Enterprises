@@ -1,0 +1,22 @@
+# Everything the build shouldn't see
+node_modules
+.next
+out
+build
+dist
+.git
+.gitignore
+.github
+.vscode
+.idea
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+README.md
+*.log
+npm-debug.log*
+coverage
+.DS_Store
+Thumbs.db
