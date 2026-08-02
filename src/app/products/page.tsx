@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductSidebar } from "@/components/products/ProductSidebar";
-import { CompareTool } from "@/components/compare/CompareTool";
+// import { CompareTool } from "@/components/compare/CompareTool";
 import { products } from "@/lib/data/products";
 
 export const metadata: Metadata = {
@@ -38,8 +38,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <div id="compare" />
-      <div className="cv-auto"><CompareTool /></div>
+      {/* <div id="compare" />
+      <div className="cv-auto"><CompareTool /></div> */}
     </>
   );
 }

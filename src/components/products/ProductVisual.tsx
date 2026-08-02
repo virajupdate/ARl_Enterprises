@@ -1,13 +1,24 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import type { Product } from "@/lib/data/products";
+import { productImageMap } from "@/lib/data/product-image-map-generated";
 
 /**
  * Per-category product visual.
  *
- * If a product has a real photo (`product.image`, a path under /public) it is
- * rendered with next/image. Otherwise a clean, category-specific line
- * illustration is drawn in the product's accent colour — so every product has
- * a distinct, recognisable visual with zero network cost.
+ * Resolution order for the photo:
+ *   1. `product.image` if explicitly set in products.ts (manual override)
+ *   2. `productImageMap[product.slug]` — a static map generated at build
+ *      time by scripts/generate-product-image-map.mjs, which scans
+ *      public/product-images once and records each file's real extension.
+ *      This is resolved BEFORE the page ever renders, so the same src
+ *      string is used on the server and the client — no client-side
+ *      extension guessing, which is what caused hydration mismatches.
+ *   3. Falls back to a clean, category-specific line illustration in the
+ *      product's accent colour — so every product has a distinct visual
+ *      even before/without a real photo.
  */
 export function ProductVisual({
   product,
@@ -18,15 +29,20 @@ export function ProductVisual({
   className?: string;
   priority?: boolean;
 }) {
-  if (product.image) {
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  const src = product.image ?? productImageMap[product.slug];
+
+  if (src && !photoFailed) {
     return (
       <Image
-        src={product.image}
+        src={src}
         alt={product.name}
         fill
         sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 400px"
         className={className ?? "object-cover"}
         priority={priority}
+        onError={() => setPhotoFailed(true)}
       />
     );
   }

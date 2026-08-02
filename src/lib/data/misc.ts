@@ -27,10 +27,18 @@ export const timeline = [
 ];
 
 export const trust = [
-  { hospital: "Multi-speciality Hospital", location: "Pune, MH", equipment: "Multipara Monitors · Syringe Pumps" },
-  { hospital: "Diagnostic Centre", location: "Pimpri-Chinchwad, MH", equipment: "16 Slice CT (Refurbished)" },
-  { hospital: "Maternity & Nursing Home", location: "Nashik, MH", equipment: "Bionet FC700 Fetal Monitor" },
-  { hospital: "Orthopaedic Hospital", location: "Aurangabad, MH", equipment: "C-Arm Machine" },
-  { hospital: "Chest & Sleep Clinic", location: "Pune, MH", equipment: "ResMed Lumis 150 BiPAP (fleet)" },
-  { hospital: "Community Health Camp", location: "Solapur, MH", equipment: "BPL ECG Machines · Nebulisers" },
+  { hospital: "UNIQARE MULTISPECIALITY HOSPITAL", location: "PCMC", equipment: "" },
+  { hospital: "SANJEEVANI INSTITUTE OF MEDICAL COLLEGE", location: "MANGALWEDHA", equipment: "" },
+  { hospital: "SHRI SIDDHIVINAYAK CLINICAL AND RESEARCH CENTER LLP", location: "SANGALI", equipment: "" },
+  { hospital: "SYNERGY HEART INSTITUTE", location: "PIMPLE SAUDAGAR", equipment: "" },
+  { hospital: "ADHAR HOSPITAL", location: "BEED", equipment: "" },
+  { hospital: "JAGDAMBA AGENCY", location: "MANGALWEDHA", equipment: "" },
+  { hospital: "SHIVAJIRAO HEART CARE & IMAGINE CENTER", location: "BEED ", equipment: "" },
+  { hospital: "GLOBAL HEART CARE", location: "LATUR", equipment: "" },
+  { hospital: "JEEVANJYOT HOSPITAL", location: "SHINGNAPUR KOLKI", equipment: "" },
+  { hospital: "MEDICARE HEART & CRITICAL CARE HOSPITAL", location: "BEED", equipment: "" },
+  { hospital: "MEDIPOINT HOSPITAL", location: "CHANDAN NAGAR PUNE", equipment: "" },
+  { hospital: "IMHX HOSPITAL", location: "KESNAND PHATA CHOWK PUNE", equipment: "" },
+  { hospital: "GANGA NURSING HOME", location: "MUNDWA", equipment: "" },
+  { hospital: "UNITY HOSPITAL", location: "KATRAJ", equipment: "" },
 ];

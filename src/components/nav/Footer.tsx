@@ -4,14 +4,13 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const offices = [
-  { city: "Pune", cx: 30, cy: 44 },
-  { city: "Pimpri-Chinchwad", cx: 26, cy: 40 },
-  { city: "Mumbai", cx: 18, cy: 40 },
-  { city: "Nashik", cx: 26, cy: 28 },
-  { city: "Aurangabad", cx: 44, cy: 32 },
-  { city: "Solapur", cx: 52, cy: 50 },
-  { city: "Kolhapur", cx: 32, cy: 56 },
-  { city: "Nagpur", cx: 72, cy: 26 },
+  { city: "Pune", cx: 24, cy: 30 },
+  { city: "Pimpri-Chinchwad", cx: 19, cy: 22 },
+  { city: "PIMPLE SAUDAGAR", cx: 27, cy: 20 },
+  { city: "SANGALI", cx: 17, cy: 48 },
+  { city: "MANGALWEDHA", cx: 38, cy: 53 },
+  { city: "BEED", cx: 63, cy: 27 },
+  { city: "LATUR", cx: 75, cy: 45 },
 ];
 
 export function Footer() {

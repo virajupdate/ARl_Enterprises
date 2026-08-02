@@ -10,7 +10,7 @@ import { products } from "@/lib/data/products";
 // initial JS bundle. SSR stays on so their HTML is still streamed for SEO.
 const TrustGrid = dynamic(() => import("@/components/trust/TrustGrid").then((m) => m.TrustGrid));
 const AIFinder = dynamic(() => import("@/components/finder/AIFinder").then((m) => m.AIFinder));
-const CompareTool = dynamic(() => import("@/components/compare/CompareTool").then((m) => m.CompareTool));
+// const CompareTool = dynamic(() => import("@/components/compare/CompareTool").then((m) => m.CompareTool));
 
 export default function HomePage() {
   const featured = products.slice(0, 8);
@@ -45,7 +45,7 @@ export default function HomePage() {
       <div className="cv-auto"><HospitalMap /></div>
       <div className="cv-auto"><TrustGrid /></div>
       <div className="cv-auto"><AIFinder /></div>
-      <div className="cv-auto"><CompareTool /></div>
+      {/* <div className="cv-auto"><CompareTool /></div> */}
     </>
   );
 }
