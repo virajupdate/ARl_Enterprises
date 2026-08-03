@@ -69,9 +69,10 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg">
-            ARL Enterprises — wholesaler &amp; service provider of ICU ventilators,
-            CT &amp; C-Arm imaging, ECG, BiPAP, fetal &amp; multipara monitors,
-            nebulisers and more. Installed and serviced across Maharashtra.
+            ARL Enterprises is a Pune-based proprietorship firm specializing in the supply,
+            installation, and maintenance of high-quality medical and hospital equipment across India.
+            Established with a commitment to excellence, the company deals with reputed
+            global brands such as GE, Siemens, Philips, Mindray, Dräger, and others.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">

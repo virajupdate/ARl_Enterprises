@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: `%s · ${siteName}`,
   },
   description:
-    "ARL Enterprises — wholesaler and service provider of ICU ventilators, CT & C-Arm imaging, ECG, BiPAP, fetal & multipara monitors, nebulisers and more. Based in Pune, Maharashtra since 2022.",
+    "ARL Enterprises is a Pune-based proprietorship firm specializing in the supply, installation, and maintenance of high-quality medical and hospital equipment across India. Established with a commitment to excellence, the company deals with reputed global brands such as GE, Siemens, Philips, Mindray, Dräger, and others.",
   applicationName: siteName,
   keywords: [
     "ARL Enterprises",

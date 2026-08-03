@@ -18,11 +18,26 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section className="cv-auto container py-20" aria-label="Featured equipment">
+      <section className="cv-auto container py-20" aria-label="Company">
         <SectionHeader
-          eyebrow="Featured equipment"
-          title="What our customers ask for most."
-          description="Ventilators, monitors, imaging and respiratory devices — sourced from OEMs and installed by our own engineers."
+          title="VISION"
+          description="To become a leading and trusted provider of healthcare equipment
+           and turnkey hospital solutions across India, known for innovation, quality, 
+           and long-term client relationships."
+        />
+        <SectionHeader
+          title="MISSION STATEMENT"
+          description="To deliver high-quality medical equipment and turnkey healthcare 
+                    solutions with reliability, efficiency, and customer-centric service,
+                    ensuring better healthcare infrastructure and patient care"
+        />
+        <SectionHeader
+          title="MISSION OBJECTIVES" 
+          description="To supply world-class medical equipment from reputed global brands.
+              To provide end-to-end turnkey solutions for hospitals and healthcare facilities.
+              To maintain high standards of service, quality, and technical excellence.
+              To build long-term partnerships with clients through trust and commitment.
+              To continuously upgrade technology and skills to meet evolving healthcare needs"
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((p, i) => (

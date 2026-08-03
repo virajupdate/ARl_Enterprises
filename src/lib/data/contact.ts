@@ -13,11 +13,11 @@ export const contact = {
   /** Display name of the person who answers enquiries. */
   personName: "L Kokare",
   /** E.164 digits only (country code + number), used by tel: and wa.me links. */
-  phone: "919000000000", // TODO: replace with real number
+  phone: "919823435747", // TODO: replace with real number
   /** Human-friendly phone for display. */
-  phoneDisplay: "+91 90000 00000", // TODO: replace with real number
+  phoneDisplay: "+91 98234 35747", // TODO: replace with real number
   /** Business email. */
-  email: "sales@arlenterprises.co.in", // TODO: replace with real email
+  email: "arlenterprises29@gmail.com", // TODO: replace with real email
   /** City / region for context lines. */
   location: "Pune, Maharashtra",
 } as const;

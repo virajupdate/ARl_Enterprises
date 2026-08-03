@@ -38,12 +38,12 @@ export default function AboutPage() {
       <section className="container py-8">
         <div className="glass grid gap-6 rounded-3xl p-8 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Nature of business</p>
-            <p className="mt-2 text-sm text-ink-700">Service Provider &amp; Wholesaler</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-electric-500">PHONE NO:</p>
+            <p className="mt-2 text-sm text-ink-700">9823435747/9370987847/7875293976</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Proprietor</p>
-            <p className="mt-2 text-sm text-ink-700">R Kokare</p>
+            <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Email Address</p>
+            <p className="mt-2 text-sm text-ink-700">arlenterprises29@gmail.com</p>
           </div>
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Contact person</p>
@@ -60,6 +60,12 @@ export default function AboutPage() {
           <div>
             <p className="text-xs uppercase tracking-[0.18em] text-electric-500">HSN codes</p>
             <p className="mt-2 text-sm text-ink-700">38220090 · 90189029</p>
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.18em] text-electric-500"> Address</p>
+            <p className="mt-2 text-sm text-ink-700">ARL ENTERPRISES , SHOP NO 4 , ATHARVA 
+RESIDENCY , BHOSALE VILLAGE, 
+BHEKRAINAGAR, FURSUNGI 412308</p>
           </div>
         </div>
       </section>
