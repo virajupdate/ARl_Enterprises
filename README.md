@@ -1,23 +1,29 @@
 # ARL Enterprises — Website
 
-Marketing + product-catalogue website for **ARL Enterprises**, Pune-based wholesaler and service
-provider of medical equipment (ventilators, CT & C-Arm, ECG, BiPAP, monitors, syringe pumps,
-nebulisers and more), founded 2022.
+Marketing + product-catalogue website for **ARL Enterprises**, Pune-based wholesaler and turnkey
+service provider of medical equipment (ventilators, CT & C-Arm, ECG, BiPAP, monitors, syringe pumps,
+nebulisers and more) and hospital projects (ICU setup, OT projects, gas pipeline, electrical, HVAC),
+founded 2022.
 
 ## Business snapshot
 
 | | |
 | --- | --- |
 | Legal name | ARL Enterprises |
-| Location | Pune, Maharashtra, India |
+| Registered address | Shop No. 4, Ground Floor, Atharva Residency, Bhosale Village, Bhekrainagar, Fursungi, Pune – 412308 |
 | Nature | Service Provider & Wholesaler (Proprietorship) |
+| Area served | Pan-India |
 | Founded | 2022 |
-| Proprietor | R Kokare |
-| Contact | L Kokare (Engineer) |
-| Team | Up to 10 people |
-| Banker | Canara Bank |
-| GST | 27**********1ZE |
+| Owner | Reshma Layappa Kokare |
+| Director | Layappa Kokare |
+| Engineer / enquiries contact | L Kokare |
+| Team | 16+ (10 service, 4 sales, 2 accounts) + third-party support on demand |
+| 3-year turnover | ₹20 Cr+ |
+| Banker | Canara Bank, Hadapsar branch |
+| GST | 27JAEPK1326N1ZE |
+| PAN | JAEPK1326N |
 | HSN codes | 38220090 · 90189029 |
+| Brands promoted | GE, Siemens, Philips, Maquet, BPL, Hospedia, JMJ Smith, Niscomed, Vertex, Fujii, Care Steam, Mindray, Drager |
 
 ## Product catalogue
 

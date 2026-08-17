@@ -51,7 +51,7 @@ export function HospitalMap() {
                     />
                   </span>
                   <span
-                    className={`text-[11px] font-medium leading-tight sm:text-xs ${
+                    className={`text-[12px] font-medium leading-tight sm:text-xs ${
                       isActive
                         ? "text-electric-700"
                         : "text-ink-700"

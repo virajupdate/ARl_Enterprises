@@ -64,6 +64,20 @@ const config: Config = {
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
+        // Bumped ~10-15% above Tailwind's stock scale, site-wide, for
+        // readability — especially on mobile where the defaults read small.
+        // Spacing utilities (padding/margin/gap) are untouched, so layouts
+        // keep their proportions; only text itself grows.
+        xs: ["0.8125rem", { lineHeight: "1.2rem" }], // 13px (was 12px)
+        sm: ["0.9375rem", { lineHeight: "1.4rem" }], // 15px (was 14px)
+        base: ["1.0625rem", { lineHeight: "1.65rem" }], // 17px (was 16px)
+        lg: ["1.1875rem", { lineHeight: "1.75rem" }], // 19px (was 18px)
+        xl: ["1.3125rem", { lineHeight: "1.8rem" }], // 21px (was 20px)
+        "2xl": ["1.625rem", { lineHeight: "2.1rem" }], // 26px (was 24px)
+        "3xl": ["2rem", { lineHeight: "2.4rem" }], // 32px (was 30px)
+        "4xl": ["2.375rem", { lineHeight: "2.6rem" }], // 38px (was 36px)
+        "5xl": ["3.25rem", { lineHeight: "1" }], // 52px (was 48px)
+        "6xl": ["4rem", { lineHeight: "1" }], // 64px (was 60px)
         "display-xl": ["clamp(2.75rem, 6vw, 5.75rem)", { lineHeight: "1.02", letterSpacing: "-0.03em", fontWeight: "600" }],
         "display-lg": ["clamp(2.25rem, 4.5vw, 4rem)", { lineHeight: "1.05", letterSpacing: "-0.025em", fontWeight: "600" }],
         "display-md": ["clamp(1.75rem, 3vw, 2.75rem)", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "600" }],

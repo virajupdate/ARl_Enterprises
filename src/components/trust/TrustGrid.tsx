@@ -11,7 +11,7 @@ export function TrustGrid() {
     <section className="container py-24" aria-label="Trusted by leading hospitals">
       <header className="mx-auto max-w-2xl text-center">
         <p className="text-xs uppercase tracking-[0.24em] text-electric-500">Trusted by clinicians</p>
-        <h2 className="mt-3 font-display text-display-md">Installed across Maharashtra.</h2>
+        <h2 className="mt-3 font-display text-display-md">Installed across India.</h2>
       </header>
 
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

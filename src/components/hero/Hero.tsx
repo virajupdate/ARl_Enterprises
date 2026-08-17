@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { products } from "@/lib/data/products";
 
 // 3D scanner — loaded only on desktop (hidden via CSS on mobile, ssr:false so
 // it never bloats the mobile critical path).
@@ -13,9 +14,9 @@ const HeroScanner = dynamic(
 );
 
 const STATS = [
-  { value: "38+", label: "Products" },
-  { value: "68%", label: "Call response" },
-  { value: "8+", label: "Districts served" },
+  { value: `${products.length}+`, label: "Products" },
+  { value: "₹20 Cr+", label: "3-yr turnover" },
+  { value: "Pan-India", label: "Area served" },
   { value: "2022", label: "Founded Pune" },
 ] as const;
 
@@ -55,7 +56,7 @@ export function Hero() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl lg:max-w-[52%]"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-ink-100 bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500 backdrop-blur-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-ink-100 bg-white/80 px-3 py-1 text-[12px] font-medium uppercase tracking-[0.16em] text-ink-500 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-electric-500 animate-pulseDot" />
             Pune, Maharashtra · Since 2022
           </span>
@@ -80,7 +81,7 @@ export function Hero() {
               href="/products"
               className="inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-3 text-sm font-medium text-white transition-all hover:bg-ink-800 active:scale-95"
             >
-              Browse All 38 Products
+              Browse All {products.length} Products
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
                 <path
                   d="M5 12h14M13 5l7 7-7 7"
@@ -101,7 +102,7 @@ export function Hero() {
 
           <ul className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2 text-xs uppercase tracking-[0.14em] text-ink-500">
             <li>GST registered · Proprietorship</li>
-            <li>Philips · ResMed · BPL · Bionet · SWS</li>
+            <li>GE · Siemens · Philips · Mindray · Drager · BPL</li>
           </ul>
         </motion.div>
 

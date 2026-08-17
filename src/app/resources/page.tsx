@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { DownloadsGrid } from "@/components/downloads/DownloadsGrid";
+import { FAQSchema } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   title: "Resources",
   description: "Brochures, quick-start manuals, and answers to common purchase questions.",
+  alternates: { canonical: "/resources" },
 };
 
 const faq = [
@@ -12,13 +14,14 @@ const faq = [
   { q: "What is the lead time for delivery?", a: "For in-stock items across Pune — usually 2 to 5 working days. Refurbished CT / C-Arm installations plan for site prep and take longer; we’ll share a firm timeline in the quote." },
   { q: "Do you provide installation and training?", a: "Yes. Our own biomedical engineer handles installation, commissioning and operator training. Refresher sessions can be scheduled on request." },
   { q: "Do you offer AMC?", a: "Yes — annual and comprehensive AMC options with preventive maintenance visits and priority breakdown response across Maharashtra." },
-  { q: "Which areas do you serve?", a: "Primarily Pune, Pimpri-Chinchwad, Mumbai, Nashik, Aurangabad, Solapur, Kolhapur and Nagpur — and other locations in Maharashtra on request." },
+  { q: "Which areas do you serve?", a: "We're based in Pune and serve clients across India. Our largest concentration of installs is in Maharashtra — Pune, PCMC, Sangli, Latur, Beed and Solapur district — with pan-India delivery on request." },
   { q: "How do I get a quote?", a: "Use the contact form, or call our engineer L Kokare directly. Please share the product, quantity, delivery location and, if possible, your target budget." },
 ];
 
 export default function ResourcesPage() {
   return (
     <>
+      <FAQSchema items={faq} />
       <section className="container pt-40 pb-16">
         <SectionHeader
           eyebrow="Resources"

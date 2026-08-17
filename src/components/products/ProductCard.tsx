@@ -32,7 +32,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           </div>
 
           <div className="mt-4">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-electric-500">{product.category}</p>
+            <p className="text-[12px] uppercase tracking-[0.18em] text-electric-500">{product.category}</p>
             <h3 className="mt-1.5 font-display text-lg font-semibold text-ink-900">{product.name}</h3>
             <p className="mt-1.5 line-clamp-2 text-sm text-ink-600">{product.tagline}</p>
 
@@ -40,7 +40,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
               {product.highlights.slice(0, 3).map((h) => (
                 <li
                   key={h}
-                  className="rounded-full border border-ink-100 bg-white/70 px-2 py-0.5 text-[11px] text-ink-600"
+                  className="rounded-full border border-ink-100 bg-white/70 px-2 py-0.5 text-[12px] text-ink-600"
                 >
                   {h}
                 </li>
@@ -51,7 +51,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             <div className="mt-4">
               {product.price ? (
                 <>
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-ink-400">Price / piece</p>
+                  <p className="text-[12px] uppercase tracking-[0.14em] text-ink-400">Price / piece</p>
                   <p className="font-display text-lg font-semibold text-ink-900">{product.price}</p>
                 </>
               ) : (

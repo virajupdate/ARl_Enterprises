@@ -20,7 +20,9 @@ export function ContactActions({
 }) {
   const { whatsapp, tel, mailto } = productEnquiry(productName, price);
 
-  const pad = size === "sm" ? "h-9 w-9" : "h-11 flex-1 gap-2 px-3";
+  // Icon-only ("sm") buttons stay at least 40px — comfortably above the
+  // ~40-44px minimum touch target recommended for mobile tap accuracy.
+  const pad = size === "sm" ? "h-10 w-10" : "h-11 flex-1 gap-2 px-3";
   const iconOnly = size === "sm";
   const base =
     "inline-flex items-center justify-center rounded-xl text-sm font-medium transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";

@@ -37,7 +37,7 @@ export function DownloadsGrid() {
               </svg>
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] uppercase tracking-[0.16em] text-electric-500">{it.type}</p>
+              <p className="text-[12px] uppercase tracking-[0.16em] text-electric-500">{it.type}</p>
               <p className="mt-1 truncate font-medium text-ink-900">{it.title}</p>
               <p className="mt-1 text-xs text-ink-500">{it.size}</p>
             </div>

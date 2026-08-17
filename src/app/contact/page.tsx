@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { contact } from "@/lib/data/contact";
+import { contact, addressLine } from "@/lib/data/contact";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Call, WhatsApp or email ARL Enterprises in Pune — request a quote, a demo or an AMC.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -25,12 +26,16 @@ export default function ContactPage() {
             <div className="glass rounded-2xl p-5">
               <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Head office</p>
               <p className="mt-2 font-display text-lg font-semibold">ARL Enterprises, Pune</p>
-              <p className="mt-1 text-sm text-ink-600">Pune, Maharashtra, India</p>
+              <p className="mt-1 text-sm text-ink-600">{addressLine}</p>
             </div>
             <div className="glass rounded-2xl p-5">
-              <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Contact person</p>
-              <p className="mt-2 font-display text-lg font-semibold">L Kokare</p>
-              <p className="mt-1 text-sm text-ink-600">Engineer · 68% call response rate</p>
+              <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Phone</p>
+              <p className="mt-2 font-display text-lg font-semibold">
+                <a href={`tel:+${contact.phone}`} className="hover:underline">{contact.phoneDisplay}</a>
+              </p>
+              <p className="mt-1 text-sm text-ink-600">
+                Also: {contact.altPhoneDisplay.join(" · ")}
+              </p>
             </div>
             <div className="glass rounded-2xl p-5">
               <p className="text-xs uppercase tracking-[0.18em] text-electric-500">Business email</p>

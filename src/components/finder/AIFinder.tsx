@@ -139,7 +139,7 @@ export function AIFinder() {
                     href={`/products/${p.slug}`}
                     className="rounded-2xl border border-ink-100 bg-white/70 p-4 transition-shadow hover:shadow-glow"
                   >
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-electric-500">{p.category}</p>
+                    <p className="text-[12px] uppercase tracking-[0.16em] text-electric-500">{p.category}</p>
                     <p className="mt-1 font-display text-lg font-semibold">{p.name}</p>
                     <p className="mt-1 text-xs text-ink-600">{p.tagline}</p>
                   </a>

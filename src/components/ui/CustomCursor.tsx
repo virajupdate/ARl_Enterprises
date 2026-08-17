@@ -62,7 +62,7 @@ export function CustomCursor() {
           className="h-8 w-8 rounded-full border"
         />
         {label && (
-          <span className="absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink-900 px-2.5 py-1 text-[11px] font-medium tracking-wide text-white shadow-soft">
+          <span className="absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink-900 px-2.5 py-1 text-[12px] font-medium tracking-wide text-white shadow-soft">
             {label}
           </span>
         )}

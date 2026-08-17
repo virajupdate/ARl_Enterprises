@@ -14,21 +14,24 @@ const inter = Inter({
   display: "swap",
 });
 
-// If you license Neue Montreal / Satoshi, wire them to --font-display here.
-// We fall back to Inter for the display family so the site works offline-first.
-const displayVar = "--font-display: var(--font-inter);";
+// --font-display falls back to Inter (see globals.css `:root`) so the site
+// works offline-first. If you license Neue Montreal / Satoshi, wire the
+// @font-face + variable override there instead of inlining it here — an
+// inline <style> tag would need a per-request CSP nonce, which forces this
+// layout (and therefore every page under it) into dynamic rendering.
 
 const siteName = process.env.NEXT_PUBLIC_SITE_NAME ?? "ARL Enterprises";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://arlenterprises.example";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.arlenterprises.co.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: {
-    default: `${siteName} — Medical Equipment Wholesaler & Service Provider · Pune`,
+    default: `${siteName} — Medical Equipment Wholesaler & Turnkey Hospital Solutions · Pune`,
     template: `%s · ${siteName}`,
   },
   description:
-    "ARL Enterprises is a Pune-based proprietorship firm specializing in the supply, installation, and maintenance of high-quality medical and hospital equipment across India. Established with a commitment to excellence, the company deals with reputed global brands such as GE, Siemens, Philips, Mindray, Dräger, and others.",
+    "ARL Enterprises is a Pune-based proprietorship firm specializing in the supply, installation, and maintenance of high-quality medical and hospital equipment across India, plus turnkey ICU, OT, gas pipeline, electrical and HVAC projects. The company deals with reputed global brands such as GE, Siemens, Philips, Mindray, Dräger, Maquet, BPL and others.",
   applicationName: siteName,
   keywords: [
     "ARL Enterprises",
@@ -42,6 +45,10 @@ export const metadata: Metadata = {
     "Bionet fetal monitor",
     "Philips nebulizer",
     "hospital equipment wholesaler",
+    "turnkey ICU setup",
+    "operation theatre project",
+    "medical gas pipeline",
+    "GE Siemens Mindray Drager Maquet dealer",
   ],
   authors: [{ name: siteName }],
   creator: siteName,
@@ -78,7 +85,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable}>
       <head>
-        <style>{`:root{${displayVar}}`}</style>
         <OrganizationSchema />
         <WebSiteSchema />
       </head>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { contact } from "@/lib/data/contact";
 
-const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://arlenterprises.example";
+const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.arlenterprises.co.in";
 
 /**
  * RFC 9116 — /.well-known/security.txt. Points researchers at a stable

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { departments, getDepartment } from "@/lib/data/departments";
-import { products, getProductByName } from "@/lib/data/products";
+import { products, getProductByName, sortByPriceDesc } from "@/lib/data/products";
 import { ProductCard } from "@/components/products/ProductCard";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,9 +31,11 @@ export default async function DepartmentDetail({ params }: Props) {
   if (!dept) notFound();
 
   // Exact name match: every department equipment entry maps to a real product.
-  const related = dept.equipment
-    .map((e) => getProductByName(e))
-    .filter((p): p is (typeof products)[number] => Boolean(p));
+  const related = sortByPriceDesc(
+    dept.equipment
+      .map((e) => getProductByName(e))
+      .filter((p): p is (typeof products)[number] => Boolean(p))
+  );
 
   return (
     <>

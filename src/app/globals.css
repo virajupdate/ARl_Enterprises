@@ -10,6 +10,9 @@
     --fg-soft: 66 86 114;
     --line: 234 239 245;
     --accent: 28 108 255;
+    /* Falls back to Inter so the site works offline-first. If you license
+       Neue Montreal / Satoshi, add the @font-face here and point this at it. */
+    --font-display: var(--font-inter);
   }
 
   html {

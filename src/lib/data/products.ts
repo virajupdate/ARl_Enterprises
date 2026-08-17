@@ -879,3 +879,15 @@ export function getProductByName(name: string) {
   return products.find((p) => p.name === name);
 }
 
+/** Numeric value of a listed price string (e.g. "₹1,50,000" → 150000), or -1 when unpublished. */
+function priceValue(price?: string): number {
+  if (!price) return -1;
+  const digits = price.replace(/[^0-9]/g, "");
+  return digits ? Number(digits) : -1;
+}
+
+/** Sorts products highest-priced first; items without a published price sort last. */
+export function sortByPriceDesc<T extends Pick<Product, "price">>(list: T[]): T[] {
+  return [...list].sort((a, b) => priceValue(b.price) - priceValue(a.price));
+}
+

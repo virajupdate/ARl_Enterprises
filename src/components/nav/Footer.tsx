@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { contact, addressLine, externalProfiles } from "@/lib/data/contact";
 
 const offices = [
   { city: "Pune", cx: 24, cy: 30 },
@@ -39,15 +40,16 @@ export function Footer() {
       <div className="container relative py-20">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="text-xs uppercase tracking-[0.24em] text-electric-400">Serving Maharashtra</p>
+            <p className="text-xs uppercase tracking-[0.24em] text-electric-400">Serving India</p>
             <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Headquartered in Pune. Delivering across the state.
+              Headquartered in Pune. Delivering pan-India.
             </h3>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-ink-300">
-              From our base in Pune, our engineers install, service and support hospitals, diagnostic
-              centres and clinics across Maharashtra — with a 68% call-response rate and repeat business
-              from customers we’ve trained.
+              From our base in Pune, our team of service and sales engineers installs, supports and
+              maintains hospital equipment for clients across India — with repeat business from
+              customers we’ve trained.
             </p>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-300">{addressLine}</p>
 
             <div className="mt-8 aspect-[2/1] w-full rounded-2xl border border-white/10 bg-ink-900/60 p-4">
               <svg viewBox="0 0 100 60" className="h-full w-full">
@@ -128,6 +130,27 @@ export function Footer() {
               ]}
             />
 
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-ink-300">Verified listings</p>
+              <ul className="mt-3 grid gap-2">
+                {externalProfiles.map((p) => (
+                  <li key={p.href}>
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm text-ink-200 hover:text-white"
+                    >
+                      {p.label}
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden className="opacity-60">
+                        <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <form
               ref={formRef}
               onSubmit={onSubmit}
@@ -168,7 +191,7 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-ink-400 sm:flex-row sm:items-center">
-          <p>© {year ?? ""} ARL Enterprises · Pune, Maharashtra. All rights reserved. GST: 27**********1ZE</p>
+          <p>© {year ?? ""} ARL Enterprises · Pune, Maharashtra. All rights reserved. GST: {contact.gstinMasked}</p>
           <div className="flex items-center gap-4">
             <Link href="/legal/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/legal/terms" className="hover:text-white">Terms</Link>

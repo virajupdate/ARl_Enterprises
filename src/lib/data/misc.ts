@@ -22,23 +22,58 @@ export const timeline = [
   {
     year: 2026,
     title: "Where we are today",
-    body: "A trusted wholesaler and service partner for hospitals, diagnostic centres and clinics — with a 68% call-response rate and a growing base of repeat customers.",
+    body: "A trusted wholesaler and turnkey service partner for hospitals, diagnostic centres and clinics across India — with a growing base of repeat customers.",
   },
 ];
 
 export const trust = [
-  { hospital: "UNIQARE MULTISPECIALITY HOSPITAL", location: "PCMC", equipment: "" },
-  { hospital: "SANJEEVANI INSTITUTE OF MEDICAL COLLEGE", location: "MANGALWEDHA", equipment: "" },
-  { hospital: "SHRI SIDDHIVINAYAK CLINICAL AND RESEARCH CENTER LLP", location: "SANGALI", equipment: "" },
-  { hospital: "SYNERGY HEART INSTITUTE", location: "PIMPLE SAUDAGAR", equipment: "" },
-  { hospital: "ADHAR HOSPITAL", location: "BEED", equipment: "" },
-  { hospital: "JAGDAMBA AGENCY", location: "MANGALWEDHA", equipment: "" },
-  { hospital: "SHIVAJIRAO HEART CARE & IMAGINE CENTER", location: "BEED ", equipment: "" },
-  { hospital: "GLOBAL HEART CARE", location: "LATUR", equipment: "" },
-  { hospital: "JEEVANJYOT HOSPITAL", location: "SHINGNAPUR KOLKI", equipment: "" },
-  { hospital: "MEDICARE HEART & CRITICAL CARE HOSPITAL", location: "BEED", equipment: "" },
-  { hospital: "MEDIPOINT HOSPITAL", location: "CHANDAN NAGAR PUNE", equipment: "" },
-  { hospital: "IMHX HOSPITAL", location: "KESNAND PHATA CHOWK PUNE", equipment: "" },
-  { hospital: "GANGA NURSING HOME", location: "MUNDWA", equipment: "" },
-  { hospital: "UNITY HOSPITAL", location: "KATRAJ", equipment: "" },
+  { hospital: "UNIQARE MULTISPECIALITY HOSPITAL", location: "PCMC", equipment: "Sales & Service" },
+  { hospital: "SANJEEVANI INSTITUTE OF MEDICAL COLLEGE", location: "MANGALWEDHA", equipment: "Sales & Service" },
+  { hospital: "SHRI SIDDHIVINAYAK CLINICAL AND RESEARCH CENTER LLP", location: "SANGLI", equipment: "Sales & Service" },
+  { hospital: "SYNERGY HEART INSTITUTE", location: "PIMPLE SAUDAGAR", equipment: "Sales & Service" },
+  { hospital: "ADHAR HOSPITAL", location: "BEED", equipment: "Sales & Service" },
+  { hospital: "JAGDAMBA AGENCY", location: "MANGALWEDHA", equipment: "Sales & Service" },
+  { hospital: "SHIVAJIRAO HEART CARE & IMAGINE CENTER", location: "BEED", equipment: "Sales & Service" },
+  { hospital: "GLOBAL HEART CARE", location: "LATUR", equipment: "Sales & Service" },
+  { hospital: "JEEVANJYOT HOSPITAL", location: "SHINGNAPUR KOLKI", equipment: "Sales & Service" },
+  { hospital: "MEDICARE HEART & CRITICAL CARE HOSPITAL", location: "BEED", equipment: "Sales & Service" },
+  { hospital: "MEDIPOINT HOSPITAL", location: "CHANDAN NAGAR PUNE", equipment: "Sales & Service" },
+  { hospital: "IMHX HOSPITAL", location: "KESNAND PHATA CHOWK PUNE", equipment: "Sales & Service" },
+  { hospital: "GANGA NURSING HOME", location: "MUNDWA", equipment: "Sales & Service" },
+  { hospital: "UNITY HOSPITAL", location: "KATRAJ", equipment: "Sales & Service" },
 ];
+
+/** Top-line company facts — sourced from the ARL Enterprises company profile. */
+export const companyStats = {
+  founded: "2022",
+  turnoverThreeYear: "₹20 Cr+",
+  areaServed: "Pan-India",
+  team: "16+ (10 service · 4 sales · 2 accounts)",
+  registration: "GST-registered proprietorship",
+} as const;
+
+/** Brands ARL Enterprises currently sources and promotes. */
+export const brands = [
+  "GE",
+  "Siemens",
+  "Philips",
+  "Maquet",
+  "BPL",
+  "Hospedia",
+  "JMJ Smith",
+  "Niscomed",
+  "Vertex",
+  "Fujii",
+  "Care Steam",
+  "Mindray",
+  "Drager",
+] as const;
+
+/** Turnkey project services beyond equipment supply. */
+export const turnkeyServices = [
+  "ICU setup",
+  "Operation theatre (OT) projects",
+  "Medical gas pipeline systems",
+  "Electrical work",
+  "HVAC — AHU & AC work",
+] as const;

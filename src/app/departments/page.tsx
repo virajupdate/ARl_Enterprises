@@ -7,6 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Departments",
   description: "Browse ARL Enterprises equipment by hospital department — Critical Care, Radiology, Cardiology, Respiratory, Maternity, Mobility.",
+  alternates: { canonical: "/departments" },
 };
 
 export default function DepartmentsPage() {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { contact } from "@/lib/data/contact";
 
-export const metadata: Metadata = { title: "Security" };
+export const metadata: Metadata = { title: "Security", alternates: { canonical: "/legal/security" } };
 
 export default function SecurityPage() {
   return (

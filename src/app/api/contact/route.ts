@@ -141,15 +141,79 @@ export async function POST(req: Request) {
     message: sanitizeText(parsed.data.message, 4000),
   };
 
-  // TODO: hand off to email service / CRM. Kept as a structured log so a log
-  // sink can route it without code changes.
+  // Structured log so a log sink can pick this up regardless of email delivery.
   rlog.info("contact_submission", {
     at: new Date().toISOString(),
     to: env.CONTACT_INBOX_EMAIL ?? "unset",
-    ...clean,
+    department: clean.department,
+    organization: clean.organization,
   });
 
+  const delivered = await sendContactEmail(clean, rlog);
+  if (!delivered && env.RESEND_API_KEY) {
+    // Delivery was attempted and failed — submission is still safely logged
+    // above, so don't fail the request; the team can recover it from logs.
+    rlog.error("contact_email_delivery_failed");
+  }
+
   return json({ ok: true }, { status: 200, headers: rateHeaders });
+}
+
+type CleanSubmission = {
+  name: string;
+  email: string;
+  organization: string;
+  department: string;
+  message: string;
+};
+
+/**
+ * Sends the enquiry via Resend when RESEND_API_KEY is configured. Returns
+ * false (without throwing) when unconfigured or on delivery failure — the
+ * caller always responds 200 since the submission is already logged.
+ */
+async function sendContactEmail(
+  data: CleanSubmission,
+  rlog: ReturnType<typeof log.child>
+): Promise<boolean> {
+  if (!env.RESEND_API_KEY || !env.CONTACT_INBOX_EMAIL) return false;
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        // NOTE: "from" must be on a domain verified in Resend — set
+        // RESEND_FROM_EMAIL once that's done, or use their onboarding
+        // sender for testing.
+        from: process.env.RESEND_FROM_EMAIL ?? "ARL Enterprises Website <onboarding@resend.dev>",
+        to: [env.CONTACT_INBOX_EMAIL],
+        reply_to: data.email,
+        subject: `New enquiry: ${data.organization}${data.department ? ` (${data.department})` : ""}`,
+        text: [
+          `Name: ${data.name}`,
+          `Email: ${data.email}`,
+          `Organization: ${data.organization}`,
+          data.department ? `Department: ${data.department}` : null,
+          "",
+          data.message,
+        ]
+          .filter((line) => line !== null)
+          .join("\n"),
+      }),
+    });
+    if (!res.ok) {
+      rlog.error("resend_api_error", { status: res.status });
+      return false;
+    }
+    return true;
+  } catch (err) {
+    rlog.error("resend_fetch_failed", { message: (err as Error).message });
+    return false;
+  }
 }
 
 async function readBodyCapped(req: Request, maxBytes: number): Promise<string> {

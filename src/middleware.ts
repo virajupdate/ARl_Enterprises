@@ -35,8 +35,16 @@ function buildCsp(nonce: string): string {
   const directives = [
     `default-src 'self'`,
     `script-src ${scriptSrc}`,
-    // Next / Tailwind emit runtime inline <style> tags; nonce them.
-    `style-src 'self' 'nonce-${nonce}' 'unsafe-inline'`,
+    // Next / Tailwind emit runtime <style> tags — nonce those.
+    // NOTE: once a nonce is present, browsers ignore 'unsafe-inline' for the
+    // WHOLE style-src directive (both style-src-elem AND style-src-attr) —
+    // that includes every `style="..."` attribute React/Framer Motion write
+    // inline. style-src-attr is split out below, with its own 'unsafe-inline'
+    // (which is honored there since that directive carries no nonce), so
+    // <style> blocks stay nonce-restricted while inline style attributes —
+    // which can't practically carry a per-element nonce — keep working.
+    `style-src 'self' 'nonce-${nonce}'`,
+    `style-src-attr 'unsafe-inline'`,
     `img-src 'self' data: blob: https:`,
     `font-src 'self' data:`,
     `connect-src 'self' https:`,

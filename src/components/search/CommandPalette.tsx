@@ -116,7 +116,7 @@ export function CommandPalette() {
                 autoComplete="off"
                 spellCheck={false}
               />
-              <kbd className="rounded border border-ink-200 bg-white px-1.5 py-0.5 text-[10px] font-medium text-ink-500">Esc</kbd>
+              <kbd className="rounded border border-ink-200 bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink-500">Esc</kbd>
             </div>
 
             <ul className="max-h-[50vh] overflow-y-auto p-2">
@@ -139,7 +139,7 @@ export function CommandPalette() {
                       <span className="font-medium">{item.title}</span>
                       <span className="ml-2 text-xs text-ink-500">{item.sub}</span>
                     </span>
-                    <span className="text-[11px] uppercase tracking-[0.14em] text-electric-500">
+                    <span className="text-[12px] uppercase tracking-[0.14em] text-electric-500">
                       {item.group}
                     </span>
                   </Link>

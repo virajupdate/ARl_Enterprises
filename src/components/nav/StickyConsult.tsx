@@ -53,7 +53,7 @@ export function StickyConsult() {
             <button
               type="button"
               onClick={() => setDismissed(true)}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-ink-500 hover:bg-white/60"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-500 hover:bg-white/60"
               aria-label="Dismiss"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>

@@ -1,9 +1,9 @@
 import type { Product } from "@/lib/data/products";
-import { contact } from "@/lib/data/contact";
+import { contact, externalProfiles } from "@/lib/data/contact";
 
 const site = {
   name: process.env.NEXT_PUBLIC_SITE_NAME ?? "ARL Enterprises",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://arlenterprises.example",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.arlenterprises.co.in",
 };
 
 type JsonValue =
@@ -41,24 +41,38 @@ export function OrganizationSchema() {
         url: site.url,
         logo: `${site.url}/favicon.svg`,
         foundingDate: "2022",
-        founder: { "@type": "Person", name: "R Kokare" },
-        areaServed: { "@type": "AdministrativeArea", name: "Maharashtra, India" },
+        founder: [
+          { "@type": "Person", name: "Reshma Layappa Kokare" },
+          { "@type": "Person", name: "Layappa Kokare" },
+        ],
+        taxID: contact.gstin,
+        priceRange: "₹₹₹",
+        areaServed: { "@type": "Country", name: "India" },
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Pune",
-          addressRegion: "Maharashtra",
-          addressCountry: "IN",
+          streetAddress: `${contact.address.line1}, ${contact.address.line2}`,
+          addressLocality: contact.address.city,
+          addressRegion: contact.address.region,
+          postalCode: contact.address.postalCode,
+          addressCountry: contact.address.country,
         },
         contactPoint: [
           {
             "@type": "ContactPoint",
             contactType: "sales",
+            telephone: contact.phoneDisplay,
             email: contact.email,
             areaServed: "IN",
             availableLanguage: ["English", "Hindi", "Marathi"],
           },
         ],
-        sameAs: [],
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "09:30",
+          closes: "19:00",
+        },
+        sameAs: externalProfiles.map((p) => p.href),
       }}
     />
   );
@@ -97,6 +111,22 @@ export function ProductSchema({ product }: { product: Product }) {
           "@type": "PropertyValue",
           name: s.label,
           value: s.value,
+        })),
+      }}
+    />
+  );
+}
+
+export function FAQSchema({ items }: { items: { q: string; a: string }[] }) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: items.map((it) => ({
+          "@type": "Question",
+          name: it.q,
+          acceptedAnswer: { "@type": "Answer", text: it.a },
         })),
       }}
     />
