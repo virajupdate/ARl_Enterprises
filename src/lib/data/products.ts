@@ -15,7 +15,9 @@ export type Product = {
     | "Sterilisation"
     | "Urology"
     | "Nephrology"
-    | "Mobility";
+    | "Mobility"
+    | "Physiotherapy"
+    | "Ward & OPD";
   tagline: string;
   description: string;
   highlights: string[];
@@ -141,19 +143,20 @@ export const products: Product[] = [
   {
     slug: "16-slice-ct-machine",
     name: "16 Slice CT Machine (Refurbished)",
-    brand: "Imported REF unit",
+    brand: "GE Healthcare",
     price: "₹90,00,000",
     category: "Radiology",
-    tagline: "Certified refurbished 16-slice CT — hospital-grade imaging on a smaller budget.",
+    tagline: "Certified refurbished GE CT — 4 / 8 / 16 / 32-slice configurations, hospital-grade imaging on a smaller budget.",
     description:
-      "Fully refurbished 16-slice imported CT scanner supplied with installation, site preparation and operator training. Ideal for growing diagnostic centres, tier-2 / tier-3 hospitals and radiology start-ups that need dependable imaging without a new-unit price tag.",
-    highlights: ["16 slices", "Refurbished", "Installation + training", "Warranty"],
+      "Fully refurbished imported GE CT scanner range — CT/e and HiSpeed single-slice, LightSpeed and BrightSpeed 4/8/16-slice, Revolution ACT 4/8/16-slice and Optima 520 16/32-slice — supplied with installation, site preparation and operator training. Higher-slice systems (up to 64-slice) sourced on request. Ideal for growing diagnostic centres, tier-2 / tier-3 hospitals and radiology start-ups that need dependable imaging without a new-unit price tag.",
+    highlights: ["4 / 8 / 16 / 32-slice options", "Refurbished", "Installation + training", "Warranty"],
     applications: ["Diagnostic centre", "Hospital", "Trauma unit"],
     specs: [
-      { label: "Slices per rotation", value: "16" },
+      { label: "Slices per rotation", value: "4 / 8 / 16 / 32 (model dependent)" },
       { label: "Condition", value: "Certified refurbished, imported" },
       { label: "Warranty", value: "Included — please ask" },
       { label: "Bundle", value: "Site prep · installation · training" },
+      { label: "Configurations", value: "CT/e · HiSpeed · LightSpeed · BrightSpeed · Revolution ACT · Optima 520" },
     ],
     hero: { accent: "#3e86ff", tint: "rgba(62,134,255,0.10)" },
   },
@@ -165,18 +168,18 @@ export const products: Product[] = [
     category: "Radiology",
     tagline: "GE Signa HDxt 1.5T superconducting MRI — new, Pan India supply.",
     description:
-      "GE Signa HDxt 1.5T superconducting open-bore MRI machine. Year of manufacture 2024, supplied new with full installation and operator training. Available in 3.0T configuration also — please enquire.",
-    highlights: ["GE Signa HDxt", "1.5T / 3.0T", "Open bore", "New — 2024"],
+      "GE Signa HDxt 1.5T superconducting open-bore MRI machine, supplied new with full installation and operator training. Available in 3.0T configuration also — please enquire. We also source Siemens (Verio 3T, Essenza 1.5T, Avanto 1.5T), GE Signa Excite 1.5T/HD 1.5T and Hitachi Airis Mate 0.2T systems.",
+    highlights: ["GE Signa HDxt", "1.5T / 3.0T", "Open bore", "Multi-brand sourcing"],
     applications: ["Radiology dept.", "Diagnostic centre", "Multi-speciality hospital"],
     specs: [
       { label: "Magnet strength", value: "1.5T" },
       { label: "System model", value: "Signa HDxt" },
       { label: "Bore type", value: "Open" },
       { label: "Magnet type", value: "Superconducting" },
-      { label: "Year of manufacture", value: "2024" },
       { label: "System condition", value: "New" },
       { label: "Table load", value: "200 kg" },
       { label: "Site location", value: "Pan India" },
+      { label: "Other brands sourced", value: "Siemens · Hitachi" },
     ],
     hero: { accent: "#0a58f0", tint: "rgba(10,88,240,0.10)" },
   },
@@ -188,7 +191,7 @@ export const products: Product[] = [
     category: "Radiology",
     tagline: "GE Vivid portable ultrasound with Color + PW Doppler, 2 probes.",
     description:
-      "GE Vivid series portable ultrasound machine for general imaging. Color and pulsed-wave Doppler, 2-probe configuration, supplied new. Suitable for abdominal, OB-Gyn, vascular and cardiac screening.",
+      "GE Vivid series portable ultrasound machine for general imaging. Color and pulsed-wave Doppler, 2-probe configuration, supplied new. Suitable for abdominal, OB-Gyn, vascular and cardiac screening. Compact handheld and premium cart-based multi-probe systems also available on request.",
     highlights: ["GE Vivid series", "Color + PW Doppler", "2 probes", "Portable, new"],
     applications: ["Radiology", "OB-Gyn", "Vascular", "Cardiac screening"],
     specs: [
@@ -204,17 +207,18 @@ export const products: Product[] = [
   {
     slug: "c-arm-machine",
     name: "C-Arm Machine",
-    brand: "Imported / Indian OEM",
+    brand: "Siemens / Philips / Allenger",
     price: "₹7,00,000",
     category: "Radiology",
     tagline: "Mobile fluoroscopy C-arm for OT and orthopaedic use.",
     description:
-      "Mobile C-arm imaging system for intra-operative fluoroscopy — ideal for orthopaedic, trauma, urology and pain-management procedures. Available in new and certified-refurbished configurations.",
+      "Mobile C-arm imaging system for intra-operative fluoroscopy — ideal for orthopaedic, trauma, urology and pain-management procedures. Sourced from Siemens, Philips and Allenger, available in new and certified-refurbished configurations.",
     highlights: ["Mobile", "Intra-op", "Orthopaedic-ready", "New / refurbished"],
     applications: ["OT", "Orthopaedics", "Trauma", "Cath lab"],
     specs: [
       { label: "Type", value: "Mobile C-arm" },
       { label: "Use", value: "Fluoroscopy · Cine" },
+      { label: "Brands available", value: "Siemens · Philips · Allenger" },
       { label: "Options", value: "New / certified refurbished" },
     ],
     hero: { accent: "#1c6cff", tint: "rgba(28,108,255,0.10)" },
@@ -229,7 +233,7 @@ export const products: Product[] = [
     category: "Cardiology",
     tagline: "Trusted 12-lead ECG from India's most-installed cardiology brand.",
     description:
-      "BPL 12-lead ECG machine with clear thermal printing, one-touch acquisition and long paper-roll capacity — a workhorse for OPDs, cardiac wards and community screening camps.",
+      "BPL 12-lead ECG machine with clear thermal printing, one-touch acquisition and long paper-roll capacity — a workhorse for OPDs, cardiac wards and community screening camps. Contec and GE MAC models also available.",
     highlights: ["12-lead", "Thermal printer", "One-touch", "OPD-ready"],
     applications: ["OPD", "Cardiology", "Screening camps", "Emergency"],
     specs: [
@@ -590,7 +594,7 @@ export const products: Product[] = [
     category: "Critical Care",
     tagline: "Philips HeartStart MRx monophasic defibrillator with ECG/SpO₂/CO₂.",
     description:
-      "Philips HeartStart MRx defibrillator with Manual & AED mode, 150 J monophasic energy, built-in ECG/SpO₂/CO₂ monitoring and DXL 12-lead ECG algorithm with STEMI decision support. AC and battery powered.",
+      "Philips HeartStart MRx defibrillator with Manual & AED mode, 150 J monophasic energy, built-in ECG/SpO₂/CO₂ monitoring and DXL 12-lead ECG algorithm with STEMI decision support. AC and battery powered. BPL and Zoll AED units also available.",
     highlights: ["Manual & AED", "150 J monophasic", "ECG/SpO₂/CO₂", "STEMI support"],
     applications: ["Emergency", "ICU", "Cardiac ward", "Ambulance"],
     specs: [
@@ -868,6 +872,238 @@ export const products: Product[] = [
     hero: { accent: "#3e86ff", tint: "rgba(62,134,255,0.10)" },
   },
 
+  // ─── ADDITIONAL RADIOLOGY ────────────────────────────────────────────────
+  {
+    slug: "digital-x-ray-machine",
+    name: "Digital X-Ray Machine",
+    brand: "GE / BPL / Siemens",
+    category: "Radiology",
+    tagline: "Fixed digital radiography system for general diagnostic imaging.",
+    description:
+      "Ceiling or floor-mounted digital X-ray system for general radiography — chest, skeletal and abdominal imaging. Supplied new or certified refurbished from GE, BPL and Siemens, with installation, shielding guidance and operator training.",
+    highlights: ["Digital detector", "New / refurbished", "Multi-brand", "Installation + training"],
+    applications: ["Radiology dept.", "OPD", "Diagnostic centre", "Trauma unit"],
+    specs: [
+      { label: "Imaging type", value: "Digital radiography" },
+      { label: "Brands available", value: "GE · BPL · Siemens" },
+      { label: "Condition", value: "New / certified refurbished" },
+      { label: "Bundle", value: "Site prep · installation · training" },
+    ],
+    hero: { accent: "#3e86ff", tint: "rgba(62,134,255,0.10)" },
+  },
+  {
+    slug: "canon-aplio-i600-ultrasound",
+    name: "Canon Aplio i600 Ultrasound",
+    brand: "Canon",
+    category: "Radiology",
+    tagline: "Premium cart-based ultrasound with advanced Doppler imaging.",
+    description:
+      "Canon Aplio i600 cart-based ultrasound system for abdominal, cardiac, vascular and OB-Gyn imaging — a premium option alongside our GE Vivid range.",
+    highlights: ["Canon Aplio i600", "Cart-based", "Colour + PW Doppler", "Multi-application"],
+    applications: ["Radiology", "Cardiology", "OB-Gyn", "Vascular"],
+    specs: [
+      { label: "Brand", value: "Canon" },
+      { label: "Model", value: "Aplio i600" },
+      { label: "System type", value: "Cart-based" },
+      { label: "Doppler mode", value: "Colour + PW" },
+    ],
+    hero: { accent: "#1c6cff", tint: "rgba(28,108,255,0.10)" },
+  },
+
+  // ─── ADDITIONAL CARDIOLOGY ───────────────────────────────────────────────
+  {
+    slug: "philips-allura-fc-cath-lab",
+    name: "Philips Allura FC Cath Lab",
+    brand: "Philips",
+    category: "Cardiology",
+    tagline: "Mobile C-arm cath lab for cardiac and vascular interventional procedures.",
+    description:
+      "Philips Allura FC interventional imaging system for cardiac catheterisation, vascular and peripheral procedures. Supplied with installation and Pan-India delivery, alongside our Siemens Artis Zee floor-mounted option.",
+    highlights: ["Philips Allura FC", "Cardiac + vascular", "Pan India", "Certified refurbished"],
+    applications: ["Cardiac cath lab", "Vascular surgery", "Interventional radiology"],
+    specs: [
+      { label: "Brand", value: "Philips" },
+      { label: "Model", value: "Allura FC" },
+      { label: "Modality", value: "Cath Lab / C-arm" },
+      { label: "Geographic coverage", value: "Pan India" },
+    ],
+    hero: { accent: "#0a58f0", tint: "rgba(10,88,240,0.10)" },
+  },
+
+  // ─── ADDITIONAL MATERNITY ────────────────────────────────────────────────
+  {
+    slug: "fetal-doppler",
+    name: "Fetal Doppler",
+    brand: "Assorted OEM",
+    category: "Maternity",
+    tagline: "Handheld pocket doppler for quick fetal heart-rate checks.",
+    description:
+      "Handheld fetal doppler for rapid antenatal FHR checks in OPD and labour-room triage — a lighter companion to our Bionet FC700 fetal monitor for full CTG recording.",
+    highlights: ["Handheld", "Digital FHR readout", "Waterproof probe", "OPD-ready"],
+    applications: ["Antenatal clinic", "Labour room triage", "Home visits"],
+    specs: [
+      { label: "Display", value: "Digital LCD, FHR readout" },
+      { label: "Probe", value: "2 MHz waterproof" },
+      { label: "Power", value: "Rechargeable battery" },
+    ],
+    hero: { accent: "#6ea6ff", tint: "rgba(110,166,255,0.10)" },
+  },
+
+  // ─── ADDITIONAL RESPIRATORY ──────────────────────────────────────────────
+  {
+    slug: "respiratory-exerciser",
+    name: "Respiratory Exerciser",
+    brand: "Assorted OEM",
+    category: "Respiratory",
+    tagline: "Three-ball incentive spirometer for post-op lung rehabilitation.",
+    description:
+      "Three-chamber incentive spirometer used to encourage deep breathing and prevent post-operative lung complications. Standard issue for post-surgical wards and chest physiotherapy programmes.",
+    highlights: ["3-ball flow indicator", "Post-op recovery", "Reusable mouthpiece", "Lightweight"],
+    applications: ["Post-op ward", "Chest physiotherapy", "Home recovery"],
+    specs: [
+      { label: "Type", value: "Three-ball incentive spirometer" },
+      { label: "Use", value: "Adult" },
+      { label: "Cleaning", value: "Reusable, washable" },
+    ],
+    hero: { accent: "#3e86ff", tint: "rgba(62,134,255,0.10)" },
+  },
+  {
+    slug: "pulse-oximeter",
+    name: "Pulse Oximeter",
+    brand: "Assorted OEM",
+    category: "Respiratory",
+    tagline: "Fingertip pulse oximeter for SpO₂ and pulse-rate spot checks.",
+    description:
+      "Compact fingertip pulse oximeter for quick SpO₂ and pulse-rate readings at the bedside, in OPD triage or for home monitoring. OLED display, one-button operation.",
+    highlights: ["Fingertip design", "OLED display", "One-button", "Home & clinic"],
+    applications: ["Ward rounds", "OPD triage", "Home monitoring"],
+    specs: [
+      { label: "Display", value: "OLED, multi-directional" },
+      { label: "Measures", value: "SpO₂ · Pulse rate" },
+      { label: "Power", value: "2 x AAA battery" },
+    ],
+    hero: { accent: "#0846c2", tint: "rgba(8,70,194,0.10)" },
+  },
+  {
+    slug: "oxygen-pressure-regulator",
+    name: "Oxygen Pressure Regulator",
+    brand: "Assorted OEM",
+    category: "Respiratory",
+    tagline: "Cylinder-mount pressure regulator for safe oxygen delivery.",
+    description:
+      "Brass-body pressure regulator for medical-oxygen cylinders, stepping down cylinder pressure to a safe working pressure for flowmeters and ventilators. Standard pin-index cylinder fitting.",
+    highlights: ["Cylinder mount", "Brass body", "Pin-index fitting", "Field-proven"],
+    applications: ["Ambulance", "Ward oxygen", "Emergency response"],
+    specs: [
+      { label: "Mounting", value: "Cylinder valve mount" },
+      { label: "Body material", value: "Brass" },
+      { label: "Fitting", value: "Pin-index" },
+    ],
+    hero: { accent: "#1c6cff", tint: "rgba(28,108,255,0.10)" },
+  },
+  {
+    slug: "vacuum-regulator",
+    name: "Vacuum Regulator",
+    brand: "Assorted OEM",
+    category: "Respiratory",
+    tagline: "Wall or cylinder-mount vacuum regulator for suction control.",
+    description:
+      "Adjustable vacuum regulator for controlled bedside or OT suction, with a clear gauge for precise vacuum-level setting. Pairs with our suction jars and ward vacuum units.",
+    highlights: ["Adjustable gauge", "Wall / cylinder mount", "Precise control", "OT & ward use"],
+    applications: ["Ward suction", "OT suction", "Ambulance"],
+    specs: [
+      { label: "Control", value: "Adjustable gauge" },
+      { label: "Mounting", value: "Wall / cylinder" },
+    ],
+    hero: { accent: "#6ea6ff", tint: "rgba(110,166,255,0.10)" },
+  },
+  {
+    slug: "intelligent-gas-system-ambulance",
+    name: "Intelligent Gas System (Ambulance)",
+    brand: "Assorted OEM",
+    category: "Respiratory",
+    tagline: "Dual-cylinder digital gas management panel for ambulances.",
+    description:
+      "Digital dual-cylinder oxygen management panel for ambulance fit-outs, with automatic changeover between cylinders A and B and a digital pressure readout so crews always know remaining supply.",
+    highlights: ["Dual cylinder", "Auto changeover", "Digital readout", "Ambulance-ready"],
+    applications: ["Ambulance fit-out", "Patient transport", "Emergency response"],
+    specs: [
+      { label: "Cylinders managed", value: "2 (A / B)" },
+      { label: "Changeover", value: "Automatic" },
+      { label: "Readout", value: "Digital pressure display" },
+    ],
+    hero: { accent: "#0a58f0", tint: "rgba(10,88,240,0.10)" },
+  },
+  {
+    slug: "manual-resuscitator",
+    name: "Manual Resuscitator (Ambu Bag)",
+    brand: "Assorted OEM",
+    category: "Respiratory",
+    tagline: "Self-inflating bag-valve-mask for emergency manual ventilation.",
+    description:
+      "Self-inflating silicone/PVC bag-valve-mask resuscitator for emergency manual ventilation, with an oxygen reservoir bag for high-FiO₂ delivery. Adult and paediatric sizes available.",
+    highlights: ["Self-inflating", "O₂ reservoir bag", "Adult & paediatric", "Emergency-ready"],
+    applications: ["Emergency", "Ambulance", "OT standby", "CPR"],
+    specs: [
+      { label: "Sizes", value: "Adult · Paediatric" },
+      { label: "Reservoir bag", value: "Included" },
+    ],
+    hero: { accent: "#3e86ff", tint: "rgba(62,134,255,0.10)" },
+  },
+
+  // ─── ADDITIONAL CRITICAL CARE ────────────────────────────────────────────
+  {
+    slug: "portable-suction-unit",
+    name: "Portable Suction Unit",
+    brand: "Assorted OEM",
+    category: "Critical Care",
+    tagline: "Battery-powered portable suction unit for transport and field use.",
+    description:
+      "Compact battery-powered suction unit for patient transport, ambulances and field use where mains power isn't available. Rechargeable battery keeps it ready for the next call.",
+    highlights: ["Battery powered", "Compact", "Transport-ready", "Rechargeable"],
+    applications: ["Ambulance", "Patient transport", "Field use"],
+    specs: [
+      { label: "Power", value: "Rechargeable battery" },
+      { label: "Portability", value: "Handheld / compact" },
+    ],
+    hero: { accent: "#0846c2", tint: "rgba(8,70,194,0.10)" },
+  },
+
+  // ─── PHYSIOTHERAPY ───────────────────────────────────────────────────────
+  {
+    slug: "physiotherapy-equipment-range",
+    name: "Physiotherapy Equipment Range",
+    brand: "Life Care Systems",
+    category: "Physiotherapy",
+    tagline: "Full rehab-gym setup — traction units, parallel bars, wall pulleys and more.",
+    description:
+      "A complete physiotherapy and rehabilitation equipment range for hospital gyms and standalone clinics — cervical & lumbar traction units, parallel bars, wall bars, shoulder wheels, exercise bikes, therapy balls and hand-strengthening sets. Supplied and installed as a full gym fit-out or as individual pieces.",
+    highlights: ["Traction units", "Parallel & wall bars", "Shoulder wheel", "Exercise bikes"],
+    applications: ["Hospital physiotherapy gym", "Rehabilitation centre", "Sports clinic"],
+    specs: [
+      { label: "Supplier", value: "Life Care Systems" },
+      { label: "Scope", value: "Full gym fit-out or individual items" },
+    ],
+    hero: { accent: "#6ea6ff", tint: "rgba(110,166,255,0.10)" },
+  },
+
+  // ─── WARD & OPD ───────────────────────────────────────────────────────────
+  {
+    slug: "ward-opd-equipment-range",
+    name: "Ward & OPD Equipment Range",
+    brand: "SSI",
+    category: "Ward & OPD",
+    tagline: "IV stands, trolleys, examination tables and stretcher trolleys — SSI range.",
+    description:
+      "SSI's ward and OPD equipment range — IV/saline stands, linen and cylinder trolleys, kick buckets, foot steps, scrub stations, wall-mount monitor stands, examination and gynae/obstetric couches, and general/hi-low stretcher trolleys. Fit out a full ward or top up individual items.",
+    highlights: ["IV stands", "Stretcher trolleys", "Examination tables", "Scrub stations"],
+    applications: ["General ward", "OPD", "Labour room", "Nursing station"],
+    specs: [
+      { label: "Supplier", value: "SSI" },
+      { label: "Range", value: "IV stands · trolleys · examination tables · stretcher trolleys" },
+    ],
+    hero: { accent: "#1c6cff", tint: "rgba(28,108,255,0.10)" },
+  },
 ];
 
 export function getProduct(slug: string) {

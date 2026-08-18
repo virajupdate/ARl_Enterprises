@@ -33,6 +33,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
 
           <div className="mt-4">
             <p className="text-[12px] uppercase tracking-[0.18em] text-electric-500">{product.category}</p>
+            <p className="mt-0.5 text-[12px] font-medium text-ink-500">{product.brand}</p>
             <h3 className="mt-1.5 font-display text-lg font-semibold text-ink-900">{product.name}</h3>
             <p className="mt-1.5 line-clamp-2 text-sm text-ink-600">{product.tagline}</p>
 

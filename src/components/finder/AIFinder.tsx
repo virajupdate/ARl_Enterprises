@@ -51,6 +51,8 @@ export function AIFinder() {
         { v: "Sterilisation", label: "Sterilisation" },
         { v: "Urology", label: "Urology" },
         { v: "Mobility", label: "Mobility" },
+        { v: "Physiotherapy", label: "Physiotherapy" },
+        { v: "Ward & OPD", label: "Ward & OPD" },
       ],
     },
     {

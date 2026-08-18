@@ -3,7 +3,20 @@
 import { motion } from "framer-motion";
 
 const items = [
-  { title: "ARL Enterprises — Product catalogue", type: "Catalogue", size: "Coming soon" },
+  {
+    title: "ARL Enterprises — Company profile",
+    type: "Profile",
+    size: "75 KB",
+    href: "/downloads/arl-enterprises-profile.pdf",
+    download: "ARL-Enterprises-Profile.pdf",
+  },
+  {
+    title: "ARL Enterprises — Product brochure (16 pages)",
+    type: "Brochure",
+    size: "8.6 MB",
+    href: "/downloads/arl-enterprises-brochure.pdf",
+    download: "ARL-Enterprises-Brochure.pdf",
+  },
   { title: "Invasive ICU Ventilator brochure", type: "Brochure", size: "On request" },
   { title: "16 Slice CT (Refurbished) datasheet", type: "Datasheet", size: "On request" },
   { title: "Bionet FC700 Fetal Monitor brochure", type: "Brochure", size: "On request" },
@@ -23,13 +36,14 @@ export function DownloadsGrid() {
         {items.map((it, i) => (
           <motion.a
             key={it.title}
-            href="#"
+            href={it.href ?? "/contact"}
+            download={it.download}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.04 }}
             className="glass group relative flex items-start gap-4 rounded-2xl p-5 transition-shadow hover:shadow-glow"
-            data-cursor-label="Download"
+            data-cursor-label={it.href ? "Download" : "Request"}
           >
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-electric-500/10 text-electric-600">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>

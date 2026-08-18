@@ -84,7 +84,7 @@ export function ContactForm() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field name="organization" label="Hospital / organization" required autoComplete="organization" errorText={fieldErrors.organization} />
-        <Select name="department" label="Department" options={["Critical Care", "Radiology", "Cardiology", "Respiratory", "Operation Theater", "Maternity / NICU", "Endoscopy", "Nephrology", "Sterilisation", "Urology", "Mobility", "Other"]} />
+        <Select name="department" label="Department" options={["Critical Care", "Radiology", "Cardiology", "Respiratory", "Operation Theater", "Maternity / NICU", "Endoscopy", "Nephrology", "Sterilisation", "Urology", "Mobility", "Physiotherapy", "Ward & OPD", "Other"]} />
       </div>
       <Textarea name="message" label="How can we help?" required rows={5} errorText={fieldErrors.message} />
 
